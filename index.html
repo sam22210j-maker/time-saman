@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>time digital</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>ساعت دیجیتالی</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="login-box" style="text-align:center; margin-top:100px;">
+    <form id="login-form" style="display:inline-block; border:2px solid #00ff00; padding:20px; border-radius:10px;">
+      <h3>ورود کاربر</h3>
+      <input type="text" id="username" placeholder="نام کاربری" style="margin:5px; padding:5px;"><br>
+      <input type="password" id="password" placeholder="رمز عبور" style="margin:5px; padding:5px;"><br>
+      <button type="button" onclick="login()" style="margin-top:10px; padding:5px 15px; background:#00ff00; border:none; border-radius:5px;">ورود</button>
+    </form>
+  </div>
+
+  <div class="clock" style="display:none; justify-content:center; align-items:center; height:100vh;">
+    <div style="border:2px solid #00ff00; padding:30px 60px; border-radius:10px; text-align:center;">
+      <h1 id="time">00:00:00</h1>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+  <script>
+    function login() {
+      let user = document.getElementById("username").value;
+      let pass = document.getElementById("password").value;
+
+      if (user.toUpperCase() === "SAMAN" && pass === "1389") {
+        document.getElementById("login-box").style.display = "none";
+        document.querySelector(".clock").style.display = "flex";
+      } else {
+        alert("نام کاربری یا رمز عبور اشتباه است!");
+      }
+    }
+
+    function showTime() {
+      const now = new Date();
+      let hours = now.getHours().toString().padStart(2, '0');
+      let minutes = now.getMinutes().toString().padStart(2, '0');
+      let seconds = now.getSeconds().toString().padStart(2, '0');
+      document.getElementById('time').textContent = `${hours}:${minutes}:${seconds}`;
+    }
+
+    setInterval(showTime, 1000);
+    showTime(); 
+    window.onload = function() {
+      document.querySelector(".clock").style.display = "none";
+    };
+  </script>
+
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
